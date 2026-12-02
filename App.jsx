@@ -65,8 +65,14 @@ export default function App() {
                     </>
                 )}
                 <footer id="contact" tabIndex={-1} className="contact">
-                    <h2>Contact</h2>
-                    <a href={`mailto:${email}`}>{email}</a>
+                    <div>
+                        <h2>Contact</h2>
+                        <p><strong>UI/UX·프론트엔드 작업</strong>과 프로젝트에서 맡은 역할에 대해 궁금한 점이 있다면 이메일로 연락 주세요. GitHub에서 프로젝트 코드와 작업 기록도 보실 수 있습니다.</p>
+                    </div>
+                    <div className="contact-actions">
+                        <a href={`mailto:${email}`} className="contact-primary">이메일 보내기</a>
+                        <a href="https://github.com/dlsghks" target="_blank" rel="noreferrer">GitHub 보기</a>
+                    </div>
                 </footer>
             </main>
         </>
