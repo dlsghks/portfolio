@@ -16,11 +16,11 @@ export const workScreens = {
     ],
     museum: [
         [{ src: museum_notice, caption: '데스크톱 공지 영역 · 유형별 탭과 목록', width: 2200, height: 1488 }],
+        [{ src: museum_relic, caption: '소장품 · 국보·보물 페이지의 검색 조건과 유물 카드', width: 2200, height: 1375 }],
         [
             { src: museum_mobile, compact: true, caption: '알립니다 · 모바일 공지 목록', width: 840, height: 1610 },
             { src: museum_relic_mobile, compact: true, caption: '국보·보물 · 모바일 유물 목록', width: 840, height: 1610 },
         ],
-        [{ src: museum_relic, caption: '소장품 · 국보·보물 페이지의 검색 조건과 유물 카드', width: 2200, height: 1375 }],
     ],
     specialized: [
         [{ src: specialized_configurator, caption: '개발 중 화면 · 3D 뷰어와 카테고리 선택 단계', width: 2048, height: 1625 }],
