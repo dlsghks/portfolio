@@ -14,7 +14,6 @@ export default function App() {
     const [path, setPath] = useState(route)
     const previous = useRef(path)
     const mainContent = useRef(null)
-    const revealedSections = useRef(new Set())
     const project = projects.find(item => path === `work/${item.id}`)
 
     useEffect(() => {
@@ -39,30 +38,43 @@ export default function App() {
     }, [path, project])
 
     useEffect(() => {
-        if (!('IntersectionObserver' in window)) return
-
-        const seen = revealedSections.current
-        const observer = new IntersectionObserver(entries => {
-            for (const { target, isIntersecting } of entries) {
-                if (!isIntersecting || seen.has(target.dataset.reveal)) continue
-
-                seen.add(target.dataset.reveal)
-                target.classList.remove('reveal-pending')
-                target.classList.add('is-revealing')
-                observer.unobserve(target)
-            }
-        }, { rootMargin: '0px 0px -64px 0px' })
-
         const sections = mainContent.current.querySelectorAll('[data-reveal]')
-        for (const section of sections) {
-            if (seen.has(section.dataset.reveal)) continue
+        let frame = 0
 
-            section.classList.add('reveal-pending')
-            observer.observe(section)
+        function updateSections() {
+            frame = 0
+            const viewportBottom = window.scrollY + window.innerHeight
+
+            for (const section of sections) {
+                // Read layout offsets so the animation cannot move its own trigger.
+                let top = 0
+                for (let element = section; element; element = element.offsetParent) {
+                    top += element.offsetTop
+                }
+
+                const hidden = section.classList.contains('reveal-pending')
+                const edge = viewportBottom - (hidden ? 96 : 64)
+                section.classList.toggle('reveal-pending', top >= edge)
+            }
         }
 
+        function scheduleUpdate() {
+            if (!frame) frame = window.requestAnimationFrame(updateSections)
+        }
+
+        for (const section of sections) section.classList.add('reveal-pending')
+        // Give the browser a frame to paint the starting positions before revealing.
+        frame = window.requestAnimationFrame(scheduleInitialUpdate)
+        function scheduleInitialUpdate() {
+            frame = window.requestAnimationFrame(updateSections)
+        }
+        window.addEventListener('scroll', scheduleUpdate, { passive: true })
+        window.addEventListener('resize', scheduleUpdate)
+
         return () => {
-            observer.disconnect()
+            window.cancelAnimationFrame(frame)
+            window.removeEventListener('scroll', scheduleUpdate)
+            window.removeEventListener('resize', scheduleUpdate)
             for (const section of sections) section.classList.remove('reveal-pending')
         }
     }, [project])

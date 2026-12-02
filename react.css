@@ -102,24 +102,22 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .hero > :is(.eyebrow, h1, .hero-description),
+    [data-reveal]:not(.hero) {
+        transition: opacity 950ms cubic-bezier(.28, .16, .24, 1),
+            transform 950ms cubic-bezier(.28, .16, .24, 1);
+    }
+
     .reveal-pending.hero > :is(.eyebrow, h1, .hero-description),
     .reveal-pending:not(.hero):not(:focus-within) {
         opacity: 0;
+        transform: translateY(clamp(24px, 4vw, 44px));
     }
 
-    .hero.is-revealing > :is(.eyebrow, h1, .hero-description),
-    .is-revealing:not(.hero) {
-        animation: content-enter 950ms cubic-bezier(.28, .16, .24, 1) both;
-    }
+    .hero:not(.reveal-pending) > h1 { transition-delay: 170ms; }
+    .hero:not(.reveal-pending) > .hero-description { transition-delay: 340ms; }
 
-    .hero.is-revealing > h1 { animation-delay: 170ms; }
-    .hero.is-revealing > .hero-description { animation-delay: 340ms; }
-
-    /* Keep keyboard-focused content visible immediately. */
-    .is-revealing:not(.hero):focus-within { animation: none; }
-
-    @keyframes content-enter {
-        from { opacity: 0; transform: translateY(clamp(24px, 4vw, 44px)); }
-        to { opacity: 1; transform: translateY(0); }
+    [data-reveal]:not(.hero):focus-within {
+        transition: none;
     }
 }
