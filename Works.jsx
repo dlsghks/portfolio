@@ -98,6 +98,7 @@ export function WorkList() {
 
 function CustomizationSlides({ children }) {
     const track = useRef(null)
+    const drag = useRef(null)
     const [active, setActive] = useState(0)
 
     function moveTo(index) {
@@ -105,6 +106,39 @@ function CustomizationSlides({ children }) {
             left: index * track.current.clientWidth,
             behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
         })
+    }
+
+    function startDrag(event) {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return
+
+        drag.current = { x: event.clientX, index: active, left: event.currentTarget.scrollLeft, moved: false }
+    }
+
+    function updateDrag(event) {
+        const gesture = drag.current
+        if (!gesture || !event.buttons) return
+
+        const distance = event.clientX - gesture.x
+        if (!gesture.moved && Math.abs(distance) < 8) return
+
+        const element = event.currentTarget
+        if (!gesture.moved) {
+            gesture.moved = true
+            element.setPointerCapture(event.pointerId)
+            element.classList.add('is-dragging')
+        }
+        element.scrollLeft = gesture.left - distance
+    }
+
+    function finishDrag(event) {
+        const gesture = drag.current
+        drag.current = null
+        if (!gesture?.moved) return
+
+        event.currentTarget.classList.remove('is-dragging')
+        const distance = event.clientX - gesture.x
+        const step = event.type === 'pointerup' && Math.abs(distance) >= 40 ? -Math.sign(distance) : 0
+        moveTo(Math.max(0, Math.min(children.length - 1, gesture.index + step)))
     }
 
     return (
@@ -118,6 +152,12 @@ function CustomizationSlides({ children }) {
                 </div>
             </div>
             <div className="customization-track" ref={track} tabIndex={0} role="group" aria-label="3D 커스터마이징 작업 슬라이드"
+                onPointerDown={startDrag}
+                onPointerMove={updateDrag}
+                onPointerUp={finishDrag}
+                onPointerCancel={finishDrag}
+                onPointerLeave={() => { if (!drag.current?.moved) drag.current = null }}
+                onDragStart={event => event.preventDefault()}
                 onScroll={({ currentTarget }) => setActive(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth))}>
                 {children}
             </div>

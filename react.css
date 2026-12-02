@@ -188,7 +188,13 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
 }
+
+.customization-track.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+.customization-track::-webkit-scrollbar { display: none; }
 
 .customization-track > .case-work {
     align-self: start;
