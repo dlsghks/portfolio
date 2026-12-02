@@ -12,6 +12,7 @@ function route() {
 
 export default function App() {
     const [path, setPath] = useState(route)
+    const [copyMessage, setCopyMessage] = useState('')
     const previous = useRef(path)
     const mainContent = useRef(null)
     const project = projects.find(item => path === `work/${item.id}`)
@@ -79,6 +80,15 @@ export default function App() {
         }
     }, [project])
 
+    async function copyEmail() {
+        try {
+            await navigator.clipboard.writeText(email)
+            setCopyMessage('이메일 주소를 복사했어요.')
+        } catch {
+            setCopyMessage('자동 복사가 안 됐어요. 표시된 주소를 직접 복사해 주세요.')
+        }
+    }
+
     return (
         <>
             <a className="skip-link" href="#main-content" onClick={event => {
@@ -111,9 +121,11 @@ export default function App() {
                     <div>
                         <h2>Contact</h2>
                         <p><strong>UI/UX·프론트엔드 작업</strong>과 프로젝트에서 맡은 역할에 대해 궁금한 점이 있다면 이메일로 연락 주세요. GitHub에서 프로젝트 코드와 작업 기록도 보실 수 있습니다.</p>
+                        <p>{email}</p>
+                        <p className="contact-status" role="status">{copyMessage}</p>
                     </div>
                     <div className="contact-actions">
-                        <a href={`mailto:${email}`} className="contact-primary">이메일 보내기</a>
+                        <button type="button" className="contact-primary" onClick={copyEmail}>이메일 복사</button>
                         <a href="https://github.com/dlsghks/OTT_Project" target="_blank" rel="noreferrer">Wavve + RetroV GitHub</a>
                         <a href="https://github.com/dlsghks/National-Museum-of-Korea" target="_blank" rel="noreferrer">국립중앙박물관 GitHub</a>
                         <a href="https://github.com/dlsghks/Specialized_Project" target="_blank" rel="noreferrer">Specialized GitHub</a>
