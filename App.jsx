@@ -47,16 +47,24 @@ export default function App() {
                 if (!isIntersecting || seen.has(target.dataset.reveal)) continue
 
                 seen.add(target.dataset.reveal)
+                target.classList.remove('reveal-pending')
                 target.classList.add('is-revealing')
                 observer.unobserve(target)
             }
-        }, { rootMargin: '0px 0px -10% 0px' })
+        }, { rootMargin: '0px 0px -64px 0px' })
 
-        for (const section of mainContent.current.querySelectorAll('[data-reveal]')) {
-            if (!seen.has(section.dataset.reveal)) observer.observe(section)
+        const sections = mainContent.current.querySelectorAll('[data-reveal]')
+        for (const section of sections) {
+            if (seen.has(section.dataset.reveal)) continue
+
+            section.classList.add('reveal-pending')
+            observer.observe(section)
         }
 
-        return () => observer.disconnect()
+        return () => {
+            observer.disconnect()
+            for (const section of sections) section.classList.remove('reveal-pending')
+        }
     }, [project])
 
     return (
