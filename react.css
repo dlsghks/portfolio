@@ -29,17 +29,6 @@ header button,
     pointer-events: auto;
 }
 
-@media (max-width: 1000px) {
-    #file1 .profile-left,
-    #file1 .experience {
-        grid-row: auto;
-    }
-
-    #file1 {
-        display: block;
-    }
-}
-
 @media (max-width: 800px), (max-height: 1020px) {
     #tabs-wrapper {
         top: max(10%, 105px);
@@ -66,7 +55,7 @@ header button,
     }
 
     .file-tab {
-        width: 25%;
+        width: 33.333%;
         padding-left: 3px;
         font-size: clamp(0.55rem, 2vw, 0.82rem);
     }
@@ -75,9 +64,8 @@ header button,
         font-size: clamp(0.55rem, 2vw, 0.9rem);
     }
 
-    .file-tab:nth-child(2) { left: 25%; }
-    .file-tab:nth-child(3) { left: 50%; }
-    .file-tab:nth-child(4) { left: 75%; }
+    .file-tab:nth-child(2) { left: 33.333%; }
+    .file-tab:nth-child(3) { left: 66.666%; }
 
     .env-title,
     .outro-title {
@@ -102,240 +90,181 @@ header button,
     }
 }
 
-/* Resume */
-#file1 {
+#file1,
+#file2 {
     display: block;
+    overflow-y: auto;
+    padding: clamp(22px, 4vw, 64px);
 }
 
-#file1 .profile-layout {
-    height: auto;
-    min-height: 100%;
-    grid-template-rows: auto;
+.file-tab:nth-child(3),
+.file-tab:nth-child(3).active-tab {
+    background: #f8fafc;
+    border-bottom-color: #f8fafc;
 }
 
-#file1 .profile-left {
-    display: flex;
-    flex-direction: column;
-    grid-row: auto;
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 6vw, 96px);
+    align-items: start;
+    margin-inline: auto;
+    max-width: 1200px;
 }
 
-#file1 .profile-info {
-    align-self: stretch;
-    margin-top: auto;
+.about-intro h1 {
+    margin-block: 10px 20px;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.08em;
 }
 
-#file1 .resume-projects {
-    padding-top: 18px;
-    border-top: 1px solid #c7d8ee;
-}
-
-#file1 .resume-projects .section-heading {
-    margin-bottom: 14px;
-}
-
-#file1 .resume-projects article + article {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid #c7d8ee;
-}
-
-#file1 .resume-projects h3 {
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-#file1 .resume-projects a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-#file1 .resume-projects p,
-#file1 .resume-projects dl {
-    margin-top: 5px;
-    color: #42618b;
-    font-size: 12px;
+.about-intro p,
+.about-background p,
+.work-card p,
+.work-detail {
     line-height: 1.65;
     word-break: keep-all;
 }
 
-#file1 .resume-projects .project-role,
-#file1 .resume-projects dt {
-    color: #153d7a;
-    font-weight: 700;
-}
-
-#file1 .resume-projects dt {
-    margin-top: 8px;
-}
-
-#file1 .resume-projects dd {
-    margin: 0;
-}
-
-@media (max-width: 1000px) {
-    #file1 .profile-layout {
-        grid-template-rows: auto;
-    }
-}
-
-/* Resume typography */
-#file1 {
-    padding: clamp(24px, 2.8vw, 48px) clamp(20px, 3.2vw, 56px);
-}
-
-#file1 .profile-layout {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr);
-    row-gap: 20px;
-}
-
-#file1 .profile-right {
-    gap: 20px;
-}
-
-#file1 .section-heading {
+.about-intro .about-lead {
     margin-bottom: 14px;
-}
-
-#file1 .section-label,
-#file1 .info-item span,
-#file1 .currently strong,
-#file1 .experience-date {
-    font-size: 15px;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
     font-weight: 700;
 }
 
-#file1 .my-desc,
-#file1 .skill-list h3,
-#file1 .experience-list h3 {
-    font-size: 16px;
+.portfolio-label {
+    color: #42566b;
+    font-size: 0.875rem;
     font-weight: 700;
 }
 
-#file1 .section-heading h2 {
-    font-size: 22px;
-    font-weight: 800;
+.about-background {
+    display: grid;
+    gap: 26px;
 }
 
-#file1 .resume-projects h3 {
-    font-size: 24px;
-    font-weight: 800;
+#file1 .about-background h2 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
 }
 
-#file1 .nutshell,
-#file1 .about-content > div > p,
-#file1 .resume-projects p,
-#file1 .resume-projects dl {
-    font-size: 18px;
-    line-height: 1.55;
+.career-entry,
+.about-skills > div {
+    border-top: 1px solid #cbd5e1;
+    padding-block: 12px;
 }
 
-#file1 .info-item p,
-#file1 .currently p,
-#file1 .detail-list li,
-#file1 .experience-list li div p {
-    font-size: 16px;
-    line-height: 1.5;
+#file1 .career-entry h3 {
+    margin-block: 4px;
 }
 
-#file1 .info-item {
-    grid-template-columns: 22px minmax(68px, 82px) minmax(0, 1fr);
+.about-skills > div {
+    display: grid;
+    grid-template-columns: minmax(90px, 30%) 1fr;
+    gap: 10px;
 }
 
-#file1 .my-name {
-    font-size: clamp(44px, 4.4vw, 72px);
-}
+.about-skills dt { font-weight: 700; }
+.about-skills dd { margin: 0; }
 
-#file1 .resume-projects .project-role {
-    font-size: 17px;
-}
-
-@media (max-width: 1000px) {
-    #file1 .profile-layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 650px) {
-    #file1 .section-heading h2 {
-        font-size: 19px;
-    }
-
-    #file1 .resume-projects h3 {
-        font-size: 21px;
-    }
-
-    #file1 .nutshell,
-    #file1 .about-content > div > p,
-    #file1 .resume-projects p,
-    #file1 .resume-projects dl {
-        font-size: 16px;
-    }
-
-    #file1 .about-content {
-        gap: 16px;
-    }
-
-    #file1 .section-heading h2 {
-        flex-shrink: 1;
-    }
-}
-
-@media (min-width: 1001px) and (max-height: 1020px) {
-    #file1 {
-        height: calc(100% - max(10%, 105px) - 24px);
-        padding-block: 28px;
-    }
-
-    #file1 .profile-left,
-    #file1 .profile-info {
-        gap: 14px;
-    }
-
-    #file1 .nutshell {
-        margin-top: 14px;
-    }
-
-    #file1 .profile-info {
-        padding-top: 12px;
-    }
-}
-
-@media (min-width: 1001px) {
-    #file1 .profile-left,
-    #file1 .profile-right {
-        justify-content: space-between;
-    }
-
-    #file1 .profile-info {
-        margin-top: 0;
-    }
-}
-
-.project-detail-button,
-.file-section > a {
-    margin-block: 8px 4px;
-    padding: 7px 12px;
-    border: 1px solid #c7d8ee;
-    border-radius: 5px;
-    background: #eef4fb;
-    color: #153d7a;
+.portfolio-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 8px 16px;
+    border: 1px solid #1d342b;
+    border-radius: 6px;
+    background: #1d342b;
+    color: #fff;
     font: inherit;
     font-weight: 700;
+    text-decoration: none;
     cursor: pointer;
 }
 
-.project-detail-button:hover,
-.file-section > a:hover {
-    background: #dce8f7;
+.portfolio-action:hover { background: #305344; }
+.portfolio-action:focus-visible { outline: 2px solid #1d342b; outline-offset: 3px; }
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
 }
 
-.file-tab {
-    white-space: normal;
+.work-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid var(--project-accent);
+    border-radius: 8px;
+    padding: clamp(16px, 2vw, 28px);
+    background: white;
 }
 
-@media (max-width: 800px) {
-    .file-tab {
-        overflow-wrap: anywhere;
+[data-project="museum"] { --project-accent: #8a513e; }
+[data-project="wavve"] { --project-accent: #2854b9; }
+[data-project="specialized"] { --project-accent: #a80000; }
+
+.work-card h3 {
+    margin-block: 16px 10px;
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
+    word-break: keep-all;
+}
+
+.work-status {
+    margin-top: 6px;
+    color: var(--project-accent);
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.work-role {
+    flex: 1;
+    margin-top: 12px;
+    color: #42566b;
+    font-size: .9rem;
+}
+
+.work-detail { max-width: 760px; margin-inline: auto; }
+.work-detail .portfolio-label { margin-top: 26px; color: var(--project-accent); }
+.work-detail h2 { margin-bottom: 12px; }
+.work-detail h3 { margin-top: 20px; }
+.work-detail ul { padding-inline-start: 22px; }
+.work-detail > .portfolio-action:first-child { margin-top: 0; }
+.contact-information a { color: inherit; }
+
+@media (max-width: 1000px) {
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    .about-layout,
+    .work-grid { grid-template-columns: minmax(0, 1fr); }
+
+    .file-tab,
+    .file-tab.active-tab {
+        padding-left: 10px;
+        font-size: .8rem;
     }
+
+    .work-detail h2 { font-size: 1.9rem; }
+}
+
+.env-hint {
+    min-height: 44px;
+    margin-top: 4px;
+    padding-inline: 14px;
+    color: #e2e8f0;
+}
+
+.env-hint:hover { text-decoration: underline; }
+.contact-information a { pointer-events: auto; }
+
+#file4 > .contact-information {
+    position: static;
+    font-size: 1rem;
+    color: #334155;
 }

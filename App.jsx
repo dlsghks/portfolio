@@ -1,14 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Profile from './Profile'
+import Works from './Works'
 import './css/style.css'
 import './react.css'
 
-const sections = [
-    { title: 'Resume' },
-    { title: 'Wavve + RetroV', description: '6인 팀장으로 React 기반 Wavve 홈과 카테고리별 메인을 개발하고 RetroV를 연결했습니다.', url: 'https://ott-project-phi.vercel.app/' },
-    { title: 'Museum Redesign', description: '국립중앙박물관 웹사이트의 공지사항 탭과 메인 배너를 구현하고 화면 크기에 맞춰 레이아웃을 구성했습니다.', url: 'https://dlsghks.github.io/National-Museum-of-Korea/' },
-    { title: 'Contact', description: '네 번째 파일철 내용: 연락처 및 마무리 영역입니다.' },
-]
+const sections = ['About', 'Works', 'Contact']
 
 const INTRO = -1
 const OUTRO = sections.length
@@ -16,8 +12,8 @@ const CONTACT = OUTRO - 1
 const ANIMATION_TIME = 1000
 
 function SectionLinks({ active, onNavigate, tabs = false }) {
-    return sections.map(({ title }, index) => {
-        const label = `0${index + 1}. ${tabs ? title.toUpperCase() : title}`
+    return sections.map((title, index) => {
+        const label = tabs ? title.toUpperCase() : title
         const button = (
             <button
                 key={title}
@@ -36,8 +32,7 @@ function SectionLinks({ active, onNavigate, tabs = false }) {
 function ContactInformation() {
     return (
         <div className="contact-information">
-            <div className="tel">✆ 010.0000.0000</div>
-            <div className="e-mail">✉ dlsghks11511@gmail.com</div>
+            <a className="e-mail" href="mailto:dlsghks11511@gmail.com">dlsghks11511@gmail.com</a>
         </div>
     )
 }
@@ -117,10 +112,11 @@ export default function App() {
                 <div id="envelope-wrapper" className={step === INTRO ? '' : 'opened'} inert={step !== INTRO}>
                     <div className="envelope-top">
                         <div className="env-title">Design Portfolio</div>
-                        <div className="env-badge">해당 파일은 밀봉되어 있습니다</div>
+                        <div className="env-badge">신인환 · UI/UX &amp; Front-end</div>
                     </div>
                     <div className="envelope-bottom">
-                        <button className="env-hint" type="button" onClick={() => moveTo(0)}>⬇️ 휠을 내려서 파일철을 열어주세요</button>
+                        <button className="env-hint" type="button" onClick={() => moveTo(0)}>파일철 열기</button>
+                        <button className="env-hint" type="button" onClick={() => moveTo(1)}>프로젝트 보기</button>
                         <ContactInformation />
                     </div>
                 </div>
@@ -129,19 +125,18 @@ export default function App() {
                     <SectionLinks active={active} onNavigate={moveTo} tabs />
                 </div>
 
-                {sections.map(({ title, description, url }, index) => (
+                {sections.map((title, index) => (
                     <section
                         key={title}
-                        id={`file${index + 1}`}
+                        id={index === CONTACT ? 'file4' : `file${index + 1}`}
                         className={`file-section ${step === index ? 'active-card' : revealingContact && index === CONTACT ? 'reveal-under' : ''}`}
                         aria-label={title}
                         inert={step !== index}
                     >
-                        {index === 0 ? <Profile onProjectDetails={moveTo} /> : (
+                        {index === 0 ? <Profile onViewWorks={() => moveTo(1)} /> : index === 1 ? <Works /> : (
                             <>
-                                <h2>{title}</h2>
-                                <p>{description}</p>
-                                {url && <a href={url}>사이트 보기 ↗</a>}
+                                <h2>Contact</h2>
+                                <ContactInformation />
                             </>
                         )}
                     </section>
