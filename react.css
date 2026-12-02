@@ -209,14 +209,14 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
 }
 
 .customization-track h4 { margin: 0 0 10px; font-size: 1.125rem; }
-.customization-track figure { width: min(100%, 640px); }
-.customization-track figure a {
+.customization-track figure, .case-work-summary figure { width: min(100%, 640px); }
+.customization-track figure a, .case-work-summary figure a {
     aspect-ratio: 8 / 5;
     background: #efefeb;
     border: 1px solid var(--line);
     border-radius: 5px;
 }
-.customization-track img {
+.customization-track img, .case-work-summary img {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -228,4 +228,3 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
     margin-top: clamp(30px, 6vw, 76px);
     padding-top: clamp(30px, 6vw, 76px);
 }
-.case-work-summary h3 { margin: 0; }

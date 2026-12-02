@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import wavve from './images/projects/wavve.webp'
 import museum from './images/projects/museum.webp'
-import { workScreens } from './workScreens'
+import { specializedPageScreens, workScreens } from './workScreens'
 
 export const projects = [
     {
@@ -47,14 +47,17 @@ export const projects = [
         selection: '이 페이지에는 팀이 개발한 기능 가운데 프로젝트의 핵심이거나 제가 직접 크게 기여한 작업을 추려 담았습니다.',
         pageWork: [
             {
+                id: 'main',
                 title: '메인 페이지',
                 description: '메인 히어로, FIND YOUR RIDE, 라이더 커뮤니티의 화면 구성과 전환을 다듬었습니다. 각 섹션에서 추천이나 커뮤니티로 이동한 뒤 뒤로 갔을 때의 스크롤 동작도 점검했습니다.',
             },
             {
+                id: 'products',
                 title: '상품 목록 · 상세 · 구매',
                 description: '자전거와 장비 목록의 상품 이미지와 색상별 미리보기를 정리하고, 상품 상세에서 사이즈와 컬러를 선택해 장바구니와 결제로 이어지는 흐름을 구현하고 검수했습니다.',
             },
             {
+                id: 'community',
                 title: '라이더 커뮤니티 · 매장 예약',
                 description: '스토리·가이드, 선수, 후기의 목록과 상세 화면을 연결했습니다. 매장 찾기에서는 지점 선택부터 날짜·시간 선택, 연락처 입력, 예약 완료까지의 흐름을 구성했습니다.',
             },
@@ -181,6 +184,21 @@ function CustomizationSlides({ children }) {
     )
 }
 
+function WorkScreens({ screens, eager = false }) {
+    return (
+        <div className={screens.every(screen => screen.compact) ? "case-work-screens case-work-screens-paired" : "case-work-screens"}>
+            {screens.map(({ src, caption, width, height, compact }) => (
+                <figure key={src} className={compact ? "case-screen-compact" : undefined}>
+                    <a href={src} target="_blank" rel="noreferrer" aria-label={`${caption} 크게 보기 (새 탭)`}>
+                        <img src={src} alt={caption} loading={eager ? "eager" : "lazy"} width={width} height={height} />
+                    </a>
+                    <figcaption>{caption}</figcaption>
+                </figure>
+            ))}
+        </div>
+    )
+}
+
 export function CaseStudy({ project }) {
     const isCustomization = project.id === 'specialized'
     const PointHeading = isCustomization ? 'h4' : 'h3'
@@ -194,18 +212,7 @@ export function CaseStudy({ project }) {
                     <p>{description}</p>
                     {url && <a className="text-link" href={url} target="_blank" rel="noreferrer">작업 페이지 보기</a>}
                 </div>
-                {screens.length > 0 && (
-                    <div className={screens.every(screen => screen.compact) ? "case-work-screens case-work-screens-paired" : "case-work-screens"}>
-                        {screens.map(({ src, caption, width, height, compact }) => (
-                            <figure key={src} className={compact ? "case-screen-compact" : undefined}>
-                                <a href={src} target="_blank" rel="noreferrer" aria-label={`${caption} 크게 보기 (새 탭)`}>
-                                    <img src={src} alt={caption} loading={isCustomization ? "eager" : "lazy"} width={width} height={height} />
-                                </a>
-                                <figcaption>{caption}</figcaption>
-                            </figure>
-                        ))}
-                    </div>
-                )}
+                {screens.length > 0 && <WorkScreens screens={screens} eager={isCustomization} />}
             </section>
         )
     })
@@ -228,10 +235,13 @@ export function CaseStudy({ project }) {
                 <h2>주요 작업</h2>
                 <div className="case-work-list">
                     {isCustomization ? <CustomizationSlides>{slides}</CustomizationSlides> : slides}
-                    {project.pageWork?.map(({ title, description }) => (
+                    {project.pageWork?.map(({ id, title, description }) => (
                         <section className="case-work case-work-summary" key={title} data-reveal={`detail-${project.id}-${title}`}>
-                            <h3>{title}</h3>
-                            <p>{description}</p>
+                            <div className="case-work-copy">
+                                <h3>{title}</h3>
+                                <p>{description}</p>
+                            </div>
+                            <WorkScreens screens={specializedPageScreens[id]} />
                         </section>
                     ))}
                 </div>
