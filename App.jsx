@@ -71,7 +71,9 @@ export default function App() {
                     </div>
                     <div className="contact-actions">
                         <a href={`mailto:${email}`} className="contact-primary">이메일 보내기</a>
-                        <a href="https://github.com/dlsghks" target="_blank" rel="noreferrer">GitHub 보기</a>
+                        <a href="https://github.com/dlsghks/OTT_Project" target="_blank" rel="noreferrer">Wavve + RetroV GitHub</a>
+                        <a href="https://github.com/dlsghks/National-Museum-of-Korea" target="_blank" rel="noreferrer">국립중앙박물관 GitHub</a>
+                        <a href="https://github.com/dlsghks/Specialized_Project" target="_blank" rel="noreferrer">Specialized GitHub</a>
                     </div>
                 </footer>
             </main>
