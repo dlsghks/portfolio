@@ -3,6 +3,7 @@ import wavve_retrov from './images/projects/details/wavve-retrov.webp'
 import wavve_login from './images/projects/details/wavve-login.webp'
 import museum_notice from './images/projects/details/museum-notice.webp'
 import museum_relic from './images/projects/details/museum-relic.webp'
+import museum_relic_mobile from './images/projects/details/museum-relic-mobile.webp'
 import museum_mobile from './images/projects/details/museum-mobile.webp'
 import specialized_configurator from './images/projects/details/specialized-configurator.webp'
 import specialized_side_view from './images/projects/details/specialized-side-view.webp'
@@ -15,7 +16,10 @@ export const workScreens = {
     ],
     museum: [
         [{ src: museum_notice, caption: '데스크톱 공지 영역 · 유형별 탭과 목록', width: 2200, height: 1488 }],
-        [{ src: museum_mobile, compact: true, caption: '모바일 공지 영역 · 탭과 목록의 세로 배치', width: 840, height: 1610 }],
+        [
+            { src: museum_mobile, compact: true, caption: '알립니다 · 모바일 공지 목록', width: 840, height: 1610 },
+            { src: museum_relic_mobile, compact: true, caption: '국보·보물 · 모바일 유물 목록', width: 840, height: 1610 },
+        ],
         [{ src: museum_relic, caption: '소장품 · 국보·보물 페이지의 검색 조건과 유물 카드', width: 2200, height: 1375 }],
     ],
     specialized: [

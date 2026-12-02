@@ -31,7 +31,7 @@ export const projects = [
         url: 'https://dlsghks.github.io/National-Museum-of-Korea/',
         points: [
             ['유형별 공지 탐색', '알림·소식·고시/공고·채용정보·보도자료를 탭으로 나누고, 선택한 유형에 따라 목록이 바뀌도록 구현했습니다.'],
-            ['반응형 레이아웃', '화면 너비에 맞춰 메인 배너와 공지 영역을 배치해 데스크톱과 모바일에서 내용을 확인할 수 있도록 구성했습니다.'],
+            ['반응형 레이아웃', '모바일에서는 알립니다의 공지 탭과 목록을 세로로 배치하고, 국보·보물의 유물 카드를 두 열로 정리했습니다.'],
             ['소장품 · 국보·보물', '소장품 메뉴의 국보·보물 페이지를 제작했습니다. 검색 입력창과 조건 선택 영역을 유물 카드 목록과 함께 배치하고, 모바일에서는 필터를 별도로 열 수 있게 구성했습니다.', 'https://dlsghks.github.io/National-Museum-of-Korea/sub-relic.html'],
         ],
     },
@@ -119,7 +119,7 @@ export function CaseStudy({ project }) {
                                 {url && <a className="text-link" href={url} target="_blank" rel="noreferrer">작업 페이지 보기</a>}
                             </div>
                             {screens.length > 0 && (
-                                <div className="case-work-screens">
+                                <div className={screens.every(screen => screen.compact) ? "case-work-screens case-work-screens-paired" : "case-work-screens"}>
                                     {screens.map(({ src, caption, width, height, compact }) => (
                                         <figure key={src} className={compact ? "case-screen-compact" : undefined}>
                                             <a href={src} target="_blank" rel="noreferrer" aria-label={`${caption} 크게 보기 (새 탭)`}>
