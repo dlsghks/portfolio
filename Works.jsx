@@ -42,7 +42,9 @@ export const projects = [
         category: '자전거 쇼핑 · 진행 중',
         headline: '부품을 고르며 완성하는 자전거',
         description: '자전거 모델과 사이즈부터 휠·타이어·핸들바·안장까지 단계별로 선택하는 3D 커스터마이징을 개발하고 있습니다.',
-        role: '4인 팀장 · 커스터마이징 흐름 및 3D 뷰어',
+        role: '4인 팀장 · 프론트엔드 개발 및 검수',
+        contribution: '팀원들과 역할을 나눠 프로젝트를 진행했습니다. 저는 프론트엔드 개발을 주도하고, 팀 작업을 통합한 뒤 화면 간 이동과 주요 기능의 동작을 검수했습니다.',
+        selection: '이 페이지에는 팀이 개발한 기능 가운데 프로젝트의 핵심이거나 제가 직접 크게 기여한 작업을 추려 담았습니다.',
         points: [
             ['단계별 옵션 선택', '카테고리와 모델을 고른 뒤 사이즈, 컬러, 부품, 추천 장비를 순서대로 선택하는 흐름을 구성했습니다.'],
             ['카메라 시점 유지', '부품 선택 단계에 들어가면 해당 부품으로 카메라가 이동하고, 같은 단계에서 다른 옵션을 선택할 때는 시점이 유지되도록 구현했습니다.'],
@@ -161,6 +163,8 @@ export function CaseStudy({ project }) {
                 <p className="project-headline">{project.headline}</p>
                 <p>{project.description}</p>
                 <p className="project-role">내 역할 · {project.role}</p>
+                {project.contribution && <p>{project.contribution}</p>}
+                {project.selection && <p>{project.selection}</p>}
                 {project.url && <a className="text-link" href={project.url} target="_blank" rel="noreferrer">실제 사이트 보기</a>}
             </header>
             <ProjectVisual project={project} eager />
