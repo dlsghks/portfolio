@@ -1,146 +1,73 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Profile from './Profile'
-import Works from './Works'
-import './css/style.css'
+import { CaseStudy, WorkList, projects } from './Works'
 import './react.css'
 
-const sections = ['About', 'Works', 'Contact']
+const email = 'dlsghks11511@gmail.com'
+const links = [['works', 'Works'], ['about', 'About'], ['contact', 'Contact']]
 
-const INTRO = -1
-const OUTRO = sections.length
-const CONTACT = OUTRO - 1
-const ANIMATION_TIME = 1000
-
-function SectionLinks({ active, onNavigate, tabs = false }) {
-    return sections.map((title, index) => {
-        const label = tabs ? title.toUpperCase() : title
-        const button = (
-            <button
-                key={title}
-                type="button"
-                className={tabs ? `file-tab${active === index ? ' active-tab' : ''}` : active === index ? 'active' : ''}
-                aria-current={active === index ? 'true' : undefined}
-                onClick={() => onNavigate(index)}
-            >
-                {label}
-            </button>
-        )
-        return tabs ? button : <li key={title}>{button}</li>
-    })
-}
-
-function ContactInformation() {
-    return (
-        <div className="contact-information">
-            <a className="e-mail" href="mailto:dlsghks11511@gmail.com">dlsghks11511@gmail.com</a>
-        </div>
-    )
+function route() {
+    return window.location.hash.slice(1)
 }
 
 export default function App() {
-    const [step, setStep] = useState(INTRO)
-    const [transition, setTransition] = useState(null)
-    const timer = useRef(null)
-
-    const moveTo = useCallback((next) => {
-        if (timer.current !== null || next === step || next < INTRO || next > OUTRO) return
-
-        const fromOutro = step === OUTRO
-        const animation = fromOutro && next === CONTACT ? 'reveal-file4'
-            : fromOutro && next === INTRO ? 'returning-home' : null
-
-        if (animation) setTransition(animation)
-        else setStep(next)
-
-        timer.current = window.setTimeout(() => {
-            setStep(next)
-            setTransition(null)
-            timer.current = null
-        }, animation === 'returning-home' ? 600 : ANIMATION_TIME)
-    }, [step])
+    const [path, setPath] = useState(route)
+    const previous = useRef(path)
+    const project = projects.find(item => path === `work/${item.id}`)
 
     useEffect(() => {
-        function handleWheel(event) {
-            if (!event.deltaY || event.ctrlKey) return
+        const navigate = () => setPath(route())
+        window.addEventListener('hashchange', navigate)
+        return () => window.removeEventListener('hashchange', navigate)
+    }, [])
 
-            const card = event.target instanceof Element && event.target.closest('.file-section')
-            if (card && card.scrollHeight > card.clientHeight) {
-                const canScroll = event.deltaY > 0
-                    ? card.scrollTop + card.clientHeight < card.scrollHeight - 1
-                    : card.scrollTop > 0
-                if (canScroll) return
-            }
-
-            moveTo(step + Math.sign(event.deltaY))
+    useEffect(() => {
+        const lastPath = previous.current
+        previous.current = path
+        document.title = project ? `${project.name} | 신인환` : '신인환 | UI/UX & Front-end Portfolio'
+        if (project) {
+            window.scrollTo(0, 0)
+            document.getElementById('case-title')?.focus({ preventScroll: true })
+        } else if (path) {
+            document.getElementById(path)?.scrollIntoView()
+            if (lastPath.startsWith('work/')) document.getElementById(path)?.focus({ preventScroll: true })
+        } else {
+            window.scrollTo(0, 0)
         }
-
-        window.addEventListener('wheel', handleWheel, { passive: true })
-        return () => window.removeEventListener('wheel', handleWheel)
-    }, [moveTo, step])
-
-    useEffect(() => () => window.clearTimeout(timer.current), [])
-
-    const revealingContact = transition === 'reveal-file4'
-    const showNavigation = (step >= 0 && step < OUTRO) || revealingContact
-    const active = revealingContact ? CONTACT : step
+    }, [path, project])
 
     return (
         <>
-            <header id="main-header" className={showNavigation ? 'visible' : ''} inert={!showNavigation}>
-                <button type="button" className="logo" onClick={() => moveTo(INTRO)}>DESIGN PORTFOLIO</button>
-                <nav aria-label="포트폴리오">
-                    <ul><SectionLinks active={active} onNavigate={moveTo} /></ul>
-                </nav>
+            <a className="skip-link" href="#main-content" onClick={event => {
+                event.preventDefault()
+                const main = document.getElementById('main-content')
+                main.focus({ preventScroll: true })
+                main.scrollIntoView()
+            }}>본문으로 이동</a>
+            <header className="site-header">
+                <div className="shell header-layout">
+                    <a className="wordmark" href="#">신인환<span>.</span></a>
+                    <nav aria-label="포트폴리오">
+                        {links.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={(project ? id === 'works' : path === id) ? 'location' : undefined}>{label}</a>)}
+                    </nav>
+                </div>
             </header>
-
-            <main id="stage">
-                <div
-                    id="outro-wrapper"
-                    className={step === OUTRO ? ['visible', transition].filter(Boolean).join(' ') : ''}
-                    inert={step !== OUTRO || Boolean(transition)}
-                >
-                    <div className="outro-top">
-                        <div className="outro-title">THE END</div>
-                        <div className="outro-desc">포트폴리오를 끝까지 확인해주셔서 감사합니다.</div>
-                    </div>
-                    <div className="outro-bottom">
-                        <button className="outro-btn" type="button" onClick={() => moveTo(INTRO)}>처음으로 돌아가기</button>
-                        <ContactInformation />
-                    </div>
-                </div>
-
-                <div id="envelope-wrapper" className={step === INTRO ? '' : 'opened'} inert={step !== INTRO}>
-                    <div className="envelope-top">
-                        <div className="env-title">Design Portfolio</div>
-                        <div className="env-badge">신인환 · UI/UX &amp; Front-end</div>
-                    </div>
-                    <div className="envelope-bottom">
-                        <button className="env-hint" type="button" onClick={() => moveTo(0)}>파일철 열기</button>
-                        <button className="env-hint" type="button" onClick={() => moveTo(1)}>프로젝트 보기</button>
-                        <ContactInformation />
-                    </div>
-                </div>
-
-                <div id="tabs-wrapper" className={showNavigation ? 'visible' : ''} inert={!showNavigation}>
-                    <SectionLinks active={active} onNavigate={moveTo} tabs />
-                </div>
-
-                {sections.map((title, index) => (
-                    <section
-                        key={title}
-                        id={index === CONTACT ? 'file4' : `file${index + 1}`}
-                        className={`file-section ${step === index ? 'active-card' : revealingContact && index === CONTACT ? 'reveal-under' : ''}`}
-                        aria-label={title}
-                        inert={step !== index}
-                    >
-                        {index === 0 ? <Profile onViewWorks={() => moveTo(1)} /> : index === 1 ? <Works /> : (
-                            <>
-                                <h2>Contact</h2>
-                                <ContactInformation />
-                            </>
-                        )}
-                    </section>
-                ))}
+            <main className="shell" id="main-content" tabIndex={-1}>
+                {project ? <CaseStudy project={project} /> : (
+                    <>
+                        <section className="hero">
+                            <p className="eyebrow">신인환 / UI·UX &amp; Front-end</p>
+                            <h1>사용자 흐름을 설계하고,<br /> 실제 화면으로 구현합니다<span>.</span></h1>
+                            <p className="hero-description">게임 시스템을 기획한 경험을 바탕으로, 사용자가 정보를 찾고 선택하는 과정을 화면과 인터랙션으로 구현합니다.</p>
+                        </section>
+                        <WorkList />
+                        <Profile />
+                    </>
+                )}
+                <footer id="contact" tabIndex={-1} className="contact">
+                    <h2>Contact</h2>
+                    <a href={`mailto:${email}`}>{email}</a>
+                </footer>
             </main>
         </>
     )
