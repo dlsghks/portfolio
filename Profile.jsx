@@ -16,6 +16,10 @@ export default function Profile() {
                         <h3>구현 · 선택하는 순간의 화면 동작까지 설계</h3>
                         <p>Specialized에서 <strong>단계별 부품 선택과 3D 뷰어</strong>를 연결했습니다. 새 단계에 들어가면 카메라가 해당 부품을 보여주고, 같은 단계에서 다른 옵션을 고를 때는 <strong>카메라 시점을 유지</strong>해 같은 각도에서 부품을 비교할 수 있도록 구현했습니다.</p>
                     </section>
+                    <section data-reveal="about-ai">
+                        <h3>AI 활용 · 아이디어를 정리하고 구현을 검증</h3>
+                        <p>ChatGPT로 기획안을 구조화하고, 화면 구성과 코드 초안을 만들거나 오류 원인 후보를 좁혔습니다. 제안받은 내용은 <strong>프로젝트 요구사항에 맞게 직접 수정</strong>하고, 적용한 결과는 <strong>실제 화면과 사용자 흐름에서 검수</strong>했습니다.</p>
+                    </section>
                 </div>
                 <dl className="career" data-reveal="career">
                     <div><dt>2022.03–2023.05</dt><dd>넥슨코리아 · 게임기획</dd></div>
