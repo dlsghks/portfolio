@@ -1,5 +1,6 @@
 import wavve from './images/projects/wavve.webp'
 import museum from './images/projects/museum.webp'
+import { workScreens } from './workScreens'
 
 export const projects = [
     {
@@ -106,12 +107,30 @@ export function CaseStudy({ project }) {
             <ProjectVisual project={project} eager />
             <section className="editorial-section case-details">
                 <h2>주요 작업</h2>
-                <div>{project.points.map(([title, description]) => (
-                    <section key={title} data-reveal={`detail-${project.id}-${title}`}>
-                        <h3>{title}</h3>
-                        <p>{description}</p>
-                    </section>
-                ))}</div>
+                <div className="case-work-list">{project.points.map(([title, description], index) => {
+                    const screens = workScreens[project.id][index] ?? []
+
+                    return (
+                        <section className="case-work" key={title} data-reveal={`detail-${project.id}-${title}`}>
+                            <div className="case-work-copy">
+                                <h3>{title}</h3>
+                                <p>{description}</p>
+                            </div>
+                            {screens.length > 0 && (
+                                <div className="case-work-screens">
+                                    {screens.map(({ src, caption, width, height }) => (
+                                        <figure key={src}>
+                                            <a href={src} target="_blank" rel="noreferrer" aria-label={`${caption} 크게 보기 (새 탭)`}>
+                                                <img src={src} alt={caption} loading="lazy" width={width} height={height} />
+                                            </a>
+                                            <figcaption>{caption}</figcaption>
+                                        </figure>
+                                    ))}
+                                </div>
+                            )}
+                        </section>
+                    )
+                })}</div>
             </section>
         </article>
     )
