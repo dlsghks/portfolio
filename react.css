@@ -108,6 +108,7 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
 }
 .case-work-screens { display: grid; gap: 20px; justify-items: start; }
 .case-work-screens figure { max-width: 100%; }
+.case-work-screens .case-screen-compact { width: min(100%, 240px); }
 .case-work-screens a { display: block; }
 .case-work-screens img {
     display: block;

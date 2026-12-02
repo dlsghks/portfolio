@@ -120,8 +120,8 @@ export function CaseStudy({ project }) {
                             </div>
                             {screens.length > 0 && (
                                 <div className="case-work-screens">
-                                    {screens.map(({ src, caption, width, height }) => (
-                                        <figure key={src}>
+                                    {screens.map(({ src, caption, width, height, compact }) => (
+                                        <figure key={src} className={compact ? "case-screen-compact" : undefined}>
                                             <a href={src} target="_blank" rel="noreferrer" aria-label={`${caption} 크게 보기 (새 탭)`}>
                                                 <img src={src} alt={caption} loading="lazy" width={width} height={height} />
                                             </a>

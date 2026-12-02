@@ -15,7 +15,7 @@ export const workScreens = {
     ],
     museum: [
         [{ src: museum_notice, caption: '데스크톱 공지 영역 · 유형별 탭과 목록', width: 2200, height: 1488 }],
-        [{ src: museum_mobile, caption: '모바일 공지 영역 · 탭과 목록의 세로 배치', width: 840, height: 1610 }],
+        [{ src: museum_mobile, compact: true, caption: '모바일 공지 영역 · 탭과 목록의 세로 배치', width: 840, height: 1610 }],
         [{ src: museum_relic, caption: '소장품 · 국보·보물 페이지의 검색 조건과 유물 카드', width: 2200, height: 1375 }],
     ],
     specialized: [
