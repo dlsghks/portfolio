@@ -45,6 +45,20 @@ export const projects = [
         role: '4인 팀장 · 프론트엔드 개발 및 검수',
         contribution: '팀원들과 역할을 나눠 프로젝트를 진행했습니다. 저는 프론트엔드 개발을 주도하고, 팀 작업을 통합한 뒤 화면 간 이동과 주요 기능의 동작을 검수했습니다.',
         selection: '이 페이지에는 팀이 개발한 기능 가운데 프로젝트의 핵심이거나 제가 직접 크게 기여한 작업을 추려 담았습니다.',
+        pageWork: [
+            {
+                title: '메인 페이지',
+                description: '메인 히어로, FIND YOUR RIDE, 라이더 커뮤니티의 화면 구성과 전환을 다듬었습니다. 각 섹션에서 추천이나 커뮤니티로 이동한 뒤 뒤로 갔을 때의 스크롤 동작도 점검했습니다.',
+            },
+            {
+                title: '상품 목록 · 상세 · 구매',
+                description: '자전거와 장비 목록의 상품 이미지와 색상별 미리보기를 정리하고, 상품 상세에서 사이즈와 컬러를 선택해 장바구니와 결제로 이어지는 흐름을 구현하고 검수했습니다.',
+            },
+            {
+                title: '라이더 커뮤니티 · 매장 예약',
+                description: '스토리·가이드, 선수, 후기의 목록과 상세 화면을 연결했습니다. 매장 찾기에서는 지점 선택부터 날짜·시간 선택, 연락처 입력, 예약 완료까지의 흐름을 구성했습니다.',
+            },
+        ],
         points: [
             ['단계별 옵션 선택', '카테고리와 모델을 고른 뒤 사이즈, 컬러, 부품, 추천 장비를 순서대로 선택하는 흐름을 구성했습니다.'],
             ['카메라 시점 유지', '부품 선택 단계에 들어가면 해당 부품으로 카메라가 이동하고, 같은 단계에서 다른 옵션을 선택할 때는 시점이 유지되도록 구현했습니다.'],
@@ -214,6 +228,12 @@ export function CaseStudy({ project }) {
                 <h2>주요 작업</h2>
                 <div className="case-work-list">
                     {isCustomization ? <CustomizationSlides>{slides}</CustomizationSlides> : slides}
+                    {project.pageWork?.map(({ title, description }) => (
+                        <section className="case-work case-work-summary" key={title} data-reveal={`detail-${project.id}-${title}`}>
+                            <h3>{title}</h3>
+                            <p>{description}</p>
+                        </section>
+                    ))}
                 </div>
             </section>
         </article>

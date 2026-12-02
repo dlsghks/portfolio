@@ -222,3 +222,10 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
     object-fit: contain;
     border: 0;
 }
+
+.customization-work + .case-work-summary {
+    border-top: 1px solid var(--line);
+    margin-top: clamp(30px, 6vw, 76px);
+    padding-top: clamp(30px, 6vw, 76px);
+}
+.case-work-summary h3 { margin: 0; }
