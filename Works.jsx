@@ -25,13 +25,14 @@ export const projects = [
         category: '공공 웹 리디자인',
         headline: '관람 정보와 공지를 한눈에',
         description: '메인 배너와 공지사항 영역을 구현했습니다. 공지 유형을 선택하면 메인 화면에서 해당 목록을 바로 볼 수 있습니다.',
-        role: '메인 배너 · 공지 탭 · 반응형 구현',
+        role: '메인 배너 · 공지 탭 · 소장품 페이지 · 반응형 구현',
         image: museum,
         imageAlt: '박물관 메뉴와 관람 정보가 보이는 국립중앙박물관 프로젝트 홈',
         url: 'https://dlsghks.github.io/National-Museum-of-Korea/',
         points: [
             ['유형별 공지 탐색', '알림·소식·고시/공고·채용정보·보도자료를 탭으로 나누고, 선택한 유형에 따라 목록이 바뀌도록 구현했습니다.'],
             ['반응형 레이아웃', '화면 너비에 맞춰 메인 배너와 공지 영역을 배치해 데스크톱과 모바일에서 내용을 확인할 수 있도록 구성했습니다.'],
+            ['소장품 · 국보·보물', '소장품 메뉴의 국보·보물 페이지를 제작했습니다. 검색 입력창과 조건 선택 영역을 유물 카드 목록과 함께 배치하고, 모바일에서는 필터를 별도로 열 수 있게 구성했습니다.', 'https://dlsghks.github.io/National-Museum-of-Korea/sub-relic.html'],
         ],
     },
     {
@@ -107,7 +108,7 @@ export function CaseStudy({ project }) {
             <ProjectVisual project={project} eager />
             <section className="editorial-section case-details">
                 <h2>주요 작업</h2>
-                <div className="case-work-list">{project.points.map(([title, description], index) => {
+                <div className="case-work-list">{project.points.map(([title, description, url], index) => {
                     const screens = workScreens[project.id][index] ?? []
 
                     return (
@@ -115,6 +116,7 @@ export function CaseStudy({ project }) {
                             <div className="case-work-copy">
                                 <h3>{title}</h3>
                                 <p>{description}</p>
+                                {url && <a className="text-link" href={url} target="_blank" rel="noreferrer">작업 페이지 보기</a>}
                             </div>
                             {screens.length > 0 && (
                                 <div className="case-work-screens">
