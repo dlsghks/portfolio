@@ -152,3 +152,52 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
 }
 
 .contact-status:empty { margin: 0; }
+
+.customization-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.customization-heading h3 { margin: 0; }
+
+.customization-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.customization-controls button {
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.customization-controls button:disabled { opacity: .45; cursor: default; }
+.customization-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+}
+
+.customization-track > .case-work {
+    align-self: start;
+    min-width: 0;
+    margin: 0;
+    padding: 20px 12px 20px 0;
+    border: 0;
+    scroll-snap-align: start;
+}
+
+.customization-track h4 { margin: 0 0 10px; font-size: 1.125rem; }
+.customization-track img { max-height: 440px; width: auto; }

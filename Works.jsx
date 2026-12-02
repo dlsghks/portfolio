@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import wavve from './images/projects/wavve.webp'
 import museum from './images/projects/museum.webp'
 import { workScreens } from './workScreens'
@@ -93,7 +94,64 @@ export function WorkList() {
     )
 }
 
+function CustomizationSlides({ children }) {
+    const track = useRef(null)
+    const [active, setActive] = useState(0)
+
+    function moveTo(index) {
+        track.current.scrollTo({
+            left: index * track.current.clientWidth,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        })
+    }
+
+    return (
+        <section className="customization-work" aria-labelledby="customization-heading" data-reveal="detail-specialized">
+            <div className="customization-heading">
+                <h3 id="customization-heading">3D 커스터마이징</h3>
+                <div className="customization-controls">
+                    <button type="button" onClick={() => moveTo(active - 1)} disabled={active === 0}>이전</button>
+                    <span aria-live="polite">{active + 1} / {children.length}</span>
+                    <button type="button" onClick={() => moveTo(active + 1)} disabled={active === children.length - 1}>다음</button>
+                </div>
+            </div>
+            <div className="customization-track" ref={track} tabIndex={0} role="group" aria-label="3D 커스터마이징 작업 슬라이드"
+                onScroll={({ currentTarget }) => setActive(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth))}>
+                {children}
+            </div>
+        </section>
+    )
+}
+
 export function CaseStudy({ project }) {
+    const isCustomization = project.id === 'specialized'
+    const PointHeading = isCustomization ? 'h4' : 'h3'
+    const slides = project.points.map(([title, description, url], index) => {
+        const screens = workScreens[project.id][index] ?? []
+
+        return (
+            <section className="case-work" key={title} data-reveal={isCustomization ? undefined : `detail-${project.id}-${title}`}>
+                <div className="case-work-copy">
+                    <PointHeading>{title}</PointHeading>
+                    <p>{description}</p>
+                    {url && <a className="text-link" href={url} target="_blank" rel="noreferrer">작업 페이지 보기</a>}
+                </div>
+                {screens.length > 0 && (
+                    <div className={screens.every(screen => screen.compact) ? "case-work-screens case-work-screens-paired" : "case-work-screens"}>
+                        {screens.map(({ src, caption, width, height, compact }) => (
+                            <figure key={src} className={compact ? "case-screen-compact" : undefined}>
+                                <a href={src} target="_blank" rel="noreferrer" aria-label={`${caption} 크게 보기 (새 탭)`}>
+                                    <img src={src} alt={caption} loading="lazy" width={width} height={height} />
+                                </a>
+                                <figcaption>{caption}</figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                )}
+            </section>
+        )
+    })
+
     return (
         <article className="case-study">
             <a className="text-link" href="#works">전체 프로젝트</a>
@@ -108,31 +166,9 @@ export function CaseStudy({ project }) {
             <ProjectVisual project={project} eager />
             <section className="editorial-section case-details">
                 <h2>주요 작업</h2>
-                <div className="case-work-list">{project.points.map(([title, description, url], index) => {
-                    const screens = workScreens[project.id][index] ?? []
-
-                    return (
-                        <section className="case-work" key={title} data-reveal={`detail-${project.id}-${title}`}>
-                            <div className="case-work-copy">
-                                <h3>{title}</h3>
-                                <p>{description}</p>
-                                {url && <a className="text-link" href={url} target="_blank" rel="noreferrer">작업 페이지 보기</a>}
-                            </div>
-                            {screens.length > 0 && (
-                                <div className={screens.every(screen => screen.compact) ? "case-work-screens case-work-screens-paired" : "case-work-screens"}>
-                                    {screens.map(({ src, caption, width, height, compact }) => (
-                                        <figure key={src} className={compact ? "case-screen-compact" : undefined}>
-                                            <a href={src} target="_blank" rel="noreferrer" aria-label={`${caption} 크게 보기 (새 탭)`}>
-                                                <img src={src} alt={caption} loading="lazy" width={width} height={height} />
-                                            </a>
-                                            <figcaption>{caption}</figcaption>
-                                        </figure>
-                                    ))}
-                                </div>
-                            )}
-                        </section>
-                    )
-                })}</div>
+                <div className="case-work-list">
+                    {isCustomization ? <CustomizationSlides>{slides}</CustomizationSlides> : slides}
+                </div>
             </section>
         </article>
     )
