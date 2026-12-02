@@ -102,14 +102,18 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .hero-reveal > :is(.eyebrow, h1, .hero-description) {
-        animation: hero-text-enter 400ms ease-out both;
+    .hero.is-revealing > :is(.eyebrow, h1, .hero-description),
+    .is-revealing:not(.hero) {
+        animation: content-enter 650ms ease-out both;
     }
 
-    .hero-reveal > h1 { animation-delay: 80ms; }
-    .hero-reveal > .hero-description { animation-delay: 160ms; }
+    .hero.is-revealing > h1 { animation-delay: 120ms; }
+    .hero.is-revealing > .hero-description { animation-delay: 240ms; }
 
-    @keyframes hero-text-enter {
+    /* Keep keyboard-focused content visible immediately. */
+    .is-revealing:not(.hero):focus-within { animation: none; }
+
+    @keyframes content-enter {
         from { opacity: 0; transform: translateY(12px); }
         to { opacity: 1; transform: translateY(0); }
     }

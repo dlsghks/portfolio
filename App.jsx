@@ -13,8 +13,8 @@ function route() {
 export default function App() {
     const [path, setPath] = useState(route)
     const previous = useRef(path)
-    const hero = useRef(null)
-    const hasRevealedHero = useRef(false)
+    const mainContent = useRef(null)
+    const revealedSections = useRef(new Set())
     const project = projects.find(item => path === `work/${item.id}`)
 
     useEffect(() => {
@@ -39,17 +39,23 @@ export default function App() {
     }, [path, project])
 
     useEffect(() => {
-        const section = hero.current
-        if (!section || hasRevealedHero.current || !('IntersectionObserver' in window)) return
+        if (!('IntersectionObserver' in window)) return
 
-        const observer = new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting || entry.intersectionRatio < 0.25 || hasRevealedHero.current) return
-            hasRevealedHero.current = true
-            section.classList.add('hero-reveal')
-            observer.disconnect()
-        }, { threshold: 0.25 })
+        const seen = revealedSections.current
+        const observer = new IntersectionObserver(entries => {
+            for (const { target, isIntersecting } of entries) {
+                if (!isIntersecting || seen.has(target.dataset.reveal)) continue
 
-        observer.observe(section)
+                seen.add(target.dataset.reveal)
+                target.classList.add('is-revealing')
+                observer.unobserve(target)
+            }
+        }, { rootMargin: '0px 0px -10% 0px' })
+
+        for (const section of mainContent.current.querySelectorAll('[data-reveal]')) {
+            if (!seen.has(section.dataset.reveal)) observer.observe(section)
+        }
+
         return () => observer.disconnect()
     }, [project])
 
@@ -69,10 +75,10 @@ export default function App() {
                     </nav>
                 </div>
             </header>
-            <main className="shell" id="main-content" tabIndex={-1}>
+            <main className="shell" id="main-content" ref={mainContent} tabIndex={-1}>
                 {project ? <CaseStudy project={project} /> : (
                     <>
-                        <section className="hero" ref={hero}>
+                        <section className="hero" data-reveal="hero">
                             <p className="eyebrow">신인환 / UI·UX &amp; Front-end</p>
                             <h1>사용자 흐름을 설계하고,<br /> 실제 화면으로 구현합니다<span>.</span></h1>
                             <p className="hero-description">게임 시스템을 기획한 경험을 바탕으로, 사용자가 정보를 찾고 선택하는 과정을 화면과 인터랙션으로 구현합니다.</p>
@@ -81,7 +87,7 @@ export default function App() {
                         <Profile />
                     </>
                 )}
-                <footer id="contact" tabIndex={-1} className="contact">
+                <footer id="contact" tabIndex={-1} className="contact" data-reveal="contact">
                     <div>
                         <h2>Contact</h2>
                         <p><strong>UI/UX·프론트엔드 작업</strong>과 프로젝트에서 맡은 역할에 대해 궁금한 점이 있다면 이메일로 연락 주세요. GitHub에서 프로젝트 코드와 작업 기록도 보실 수 있습니다.</p>

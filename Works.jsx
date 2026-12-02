@@ -71,9 +71,9 @@ function ProjectVisual({ project, eager }) {
 export function WorkList() {
     return (
         <section className="editorial-section portfolio-works" id="works" tabIndex={-1}>
-            <h2>Selected works</h2>
+            <h2 data-reveal="works-heading">Selected works</h2>
             {projects.map((project, index) => (
-                <article className="project-row" key={project.id}>
+                <article className="project-row" key={project.id} data-reveal={`row-${project.id}`}>
                     <a className="visual-link" href={`#work/${project.id}`} aria-label={`${project.name} 상세 보기`} tabIndex={-1}>
                         <ProjectVisual project={project} eager={index === 0} />
                     </a>
@@ -107,7 +107,7 @@ export function CaseStudy({ project }) {
             <section className="editorial-section case-details">
                 <h2>주요 작업</h2>
                 <div>{project.points.map(([title, description]) => (
-                    <section key={title}>
+                    <section key={title} data-reveal={`detail-${project.id}-${title}`}>
                         <h3>{title}</h3>
                         <p>{description}</p>
                     </section>
