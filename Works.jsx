@@ -38,6 +38,10 @@ export const projects = [
     {
         id: 'specialized',
         name: 'Specialized',
+        image: specializedPageScreens.main[0].src,
+        imageAlt: '자전거와 3D 커스터마이징 안내가 보이는 Specialized 메인 화면',
+        imageWidth: 1600,
+        imageHeight: 1000,
         category: '자전거 쇼핑 · 진행 중',
         headline: '부품을 고르며 완성하는 자전거',
         description: '자전거 모델과 사이즈부터 휠·타이어·핸들바·안장까지 단계별로 선택하는 3D 커스터마이징을 개발하고 있습니다.',
@@ -73,7 +77,7 @@ function ProjectVisual({ project, eager }) {
     return (
         <figure className={`project-visual visual-${project.id}`}>
             {project.image ? (
-                <img src={project.image} alt={project.imageAlt} loading={eager ? 'eager' : 'lazy'} width="1280" height="879" />
+                <img src={project.image} alt={project.imageAlt} loading={eager ? 'eager' : 'lazy'} width={project.imageWidth ?? 1280} height={project.imageHeight ?? 879} />
             ) : (
                 <div className="flow-preview">
                     <p className="eyebrow">3D 커스터마이징 · 선택 흐름</p>

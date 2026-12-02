@@ -26,9 +26,9 @@ export const workScreens = {
         ],
     ],
     specialized: [
-        [{ src: specialized_configurator, caption: '개발 중 화면 · 3D 뷰어와 카테고리 선택 단계', width: 2048, height: 1625 }],
-        [{ src: specialized_camera, caption: '개발 중 화면 · 부품 비교 시 카메라 시점 예시', width: 1195, height: 520 }],
-        [{ src: specialized_side_view, caption: '개발 중 화면 · 측면 보기 상태와 뷰어 조작 메뉴', width: 1195, height: 755 }],
+        [{ src: specialized_configurator, caption: '3D 커스터마이징 · 3D 뷰어와 카테고리 선택 단계', width: 1600, height: 1000 }],
+        [{ src: specialized_camera, caption: '3D 커스터마이징 · 부품 선택 단계의 확대 시점', width: 1600, height: 1000 }],
+        [{ src: specialized_side_view, caption: '3D 커스터마이징 · 자전거 전체를 보는 측면 시점', width: 1600, height: 1000 }],
     ],
 }
 
