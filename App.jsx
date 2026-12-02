@@ -13,6 +13,8 @@ function route() {
 export default function App() {
     const [path, setPath] = useState(route)
     const previous = useRef(path)
+    const hero = useRef(null)
+    const hasRevealedHero = useRef(false)
     const project = projects.find(item => path === `work/${item.id}`)
 
     useEffect(() => {
@@ -36,6 +38,21 @@ export default function App() {
         }
     }, [path, project])
 
+    useEffect(() => {
+        const section = hero.current
+        if (!section || hasRevealedHero.current || !('IntersectionObserver' in window)) return
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting || entry.intersectionRatio < 0.25 || hasRevealedHero.current) return
+            hasRevealedHero.current = true
+            section.classList.add('hero-reveal')
+            observer.disconnect()
+        }, { threshold: 0.25 })
+
+        observer.observe(section)
+        return () => observer.disconnect()
+    }, [project])
+
     return (
         <>
             <a className="skip-link" href="#main-content" onClick={event => {
@@ -55,7 +72,7 @@ export default function App() {
             <main className="shell" id="main-content" tabIndex={-1}>
                 {project ? <CaseStudy project={project} /> : (
                     <>
-                        <section className="hero">
+                        <section className="hero" ref={hero}>
                             <p className="eyebrow">신인환 / UI·UX &amp; Front-end</p>
                             <h1>사용자 흐름을 설계하고,<br /> 실제 화면으로 구현합니다<span>.</span></h1>
                             <p className="hero-description">게임 시스템을 기획한 경험을 바탕으로, 사용자가 정보를 찾고 선택하는 과정을 화면과 인터랙션으로 구현합니다.</p>
