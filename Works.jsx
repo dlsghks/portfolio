@@ -158,7 +158,9 @@ function CustomizationSlides({ children }) {
                 onPointerCancel={finishDrag}
                 onPointerLeave={() => { if (!drag.current?.moved) drag.current = null }}
                 onDragStart={event => event.preventDefault()}
-                onScroll={({ currentTarget }) => setActive(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth))}>
+                onScroll={({ currentTarget }) => {
+                    if (!drag.current?.moved) setActive(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth))
+                }}>
                 {children}
             </div>
         </section>
@@ -183,7 +185,7 @@ export function CaseStudy({ project }) {
                         {screens.map(({ src, caption, width, height, compact }) => (
                             <figure key={src} className={compact ? "case-screen-compact" : undefined}>
                                 <a href={src} target="_blank" rel="noreferrer" aria-label={`${caption} 크게 보기 (새 탭)`}>
-                                    <img src={src} alt={caption} loading="lazy" width={width} height={height} />
+                                    <img src={src} alt={caption} loading={isCustomization ? "eager" : "lazy"} width={width} height={height} />
                                 </a>
                                 <figcaption>{caption}</figcaption>
                             </figure>

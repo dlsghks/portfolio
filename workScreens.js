@@ -6,6 +6,7 @@ import museum_relic from './images/projects/details/museum-relic.webp'
 import museum_relic_mobile from './images/projects/details/museum-relic-mobile.webp'
 import museum_mobile from './images/projects/details/museum-mobile.webp'
 import specialized_configurator from './images/projects/details/specialized-configurator.webp'
+import specialized_camera from './images/projects/details/specialized-camera.webp'
 import specialized_side_view from './images/projects/details/specialized-side-view.webp'
 
 export const workScreens = {
@@ -24,7 +25,7 @@ export const workScreens = {
     ],
     specialized: [
         [{ src: specialized_configurator, caption: '개발 중 화면 · 3D 뷰어와 카테고리 선택 단계', width: 2048, height: 1625 }],
-        [],
+        [{ src: specialized_camera, caption: '개발 중 화면 · 부품 비교 시 카메라 시점 예시', width: 1195, height: 520 }],
         [{ src: specialized_side_view, caption: '개발 중 화면 · 측면 보기 상태와 뷰어 조작 메뉴', width: 1195, height: 755 }],
     ],
 }

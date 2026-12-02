@@ -187,13 +187,16 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
     grid-auto-columns: 100%;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
     scrollbar-width: none;
     cursor: grab;
     user-select: none;
 }
 
-.customization-track.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+.customization-track.is-dragging { cursor: grabbing; }
+@media (any-pointer: coarse) {
+    .customization-track { scroll-snap-type: x mandatory; }
+    .customization-track.is-dragging { scroll-snap-type: none; }
+}
 .customization-track::-webkit-scrollbar { display: none; }
 
 .customization-track > .case-work {
@@ -206,4 +209,16 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
 }
 
 .customization-track h4 { margin: 0 0 10px; font-size: 1.125rem; }
-.customization-track img { max-height: 440px; width: auto; }
+.customization-track figure { width: min(100%, 640px); }
+.customization-track figure a {
+    aspect-ratio: 8 / 5;
+    background: #efefeb;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+}
+.customization-track img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: 0;
+}
