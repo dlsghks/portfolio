@@ -10,7 +10,7 @@ export default function Profile() {
                     </section>
                     <section data-reveal="about-collaboration">
                         <h3>협업 · 팀의 작업을 하나의 서비스로 연결</h3>
-                        <p>Wavve + RetroV에서 <strong>6인 팀장</strong>을 맡아 홈과 카테고리별 메인 화면을 구현하고, 팀원별 작업을 통합했습니다. 화면을 합친 뒤에는 메뉴에서 각 페이지로 이동하는 흐름과 로그인 안내 같은 연결 구간을 점검했습니다. 현재 Specialized에서는 <strong>4인 팀장</strong>으로 프로젝트를 진행하고 있습니다.</p>
+                        <p>Wavve + RetroV에서 <strong>6인 팀장</strong>을 맡아 홈과 카테고리별 메인 화면을 구현하고, 팀원별 작업을 통합했습니다. 화면을 합친 뒤에는 홈에서 장르별 콘텐츠를 찾고 라이브 방송을 확인해 시청하기까지의 흐름을 점검했습니다. 현재 Specialized에서는 <strong>4인 팀장</strong>으로 프로젝트를 진행하고 있습니다.</p>
                     </section>
                     <section data-reveal="about-implementation">
                         <h3>구현 · 선택하는 순간의 화면 동작까지 설계</h3>

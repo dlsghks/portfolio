@@ -2,9 +2,8 @@ import specializedMain from './images/projects/details/specialized-page-main.web
 import specializedProducts from './images/projects/details/specialized-page-products.webp'
 import specializedCommunity from './images/projects/details/specialized-page-community.webp'
 import specializedReservation from './images/projects/details/specialized-page-reservation.webp'
+import wavveLive from './images/projects/details/wavve-live.webp'
 import wavve_genre from './images/projects/details/wavve-genre.webp'
-import wavve_retrov from './images/projects/details/wavve-retrov.webp'
-import wavve_login from './images/projects/details/wavve-login.webp'
 import museum_notice from './images/projects/details/museum-notice.webp'
 import museum_relic from './images/projects/details/museum-relic.webp'
 import museum_relic_mobile from './images/projects/details/museum-relic-mobile.webp'
@@ -16,8 +15,7 @@ import specialized_side_view from './images/projects/details/specialized-side-vi
 export const workScreens = {
     wavve: [
         [{ src: wavve_genre, caption: '웨이브 드라마 메인 · 장르 메뉴와 추천 콘텐츠', width: 2200, height: 1375 }],
-        [{ src: wavve_retrov, caption: '상단 메뉴에서 연결되는 RetroV 메인', width: 2200, height: 1375 }],
-        [{ src: wavve_login, caption: '로그인 없이 쇼츠 좋아요를 누르면 표시되는 안내', width: 1620, height: 1540 }],
+        [{ src: wavveLive, caption: '라이브 히어로 · 방송 정보, 시청하기, 진행 바', width: 1600, height: 1000 }],
     ],
     museum: [
         [{ src: museum_notice, caption: '데스크톱 공지 영역 · 유형별 탭과 목록', width: 2200, height: 1488 }],
