@@ -229,3 +229,17 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
     margin-top: clamp(30px, 6vw, 76px);
     padding-top: clamp(30px, 6vw, 76px);
 }
+
+/* Hide the browser gutter captured at the right edge of these screenshots. */
+.visual-wavve img {
+    aspect-ratio: 1265 / 879;
+    object-fit: cover;
+    object-position: left top;
+}
+
+.visual-specialized img,
+.case-study:has(.visual-specialized) .case-work-screens img {
+    aspect-ratio: 1584 / 1000;
+    object-fit: cover;
+    object-position: left top;
+}
