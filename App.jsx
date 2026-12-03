@@ -112,6 +112,7 @@ export default function App() {
                             <p className="eyebrow">신인환 / UI·UX &amp; Front-end</p>
                             <h1>사용자 흐름을 설계하고,<br /> 실제 화면으로 구현합니다<span>.</span></h1>
                             <p className="hero-description">게임 시스템을 기획한 경험을 바탕으로, 사용자가 정보를 찾고 선택하는 과정을 화면과 인터랙션으로 구현합니다.</p>
+                            <a className="text-link" href="#works">대표 작업 보기</a>
                         </section>
                         <Profile />
                         <WorkList />
