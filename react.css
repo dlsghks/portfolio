@@ -49,6 +49,8 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
 .project-headline { font-weight: 750; font-size: 1.12rem; }
 .project-copy > p + p, .case-heading > p + p { margin-top: 10px; }
 .project-role { color: var(--muted); font-size: .92rem; font-weight: 700; }
+.project-actions { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.project-actions .text-link { gap: 4px; }
 .text-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 8px; font-weight: 750; text-underline-offset: 5px; }
 .text-link:hover { color: var(--accent); }
 .flow-preview { width: 100%; padding: clamp(16px, 4vw, 42px); color: #421f1c; background: #f8f1ed; }
