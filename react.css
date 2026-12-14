@@ -226,6 +226,7 @@ nav a:hover, nav a[aria-current] { color: var(--accent); text-decoration: underl
     border: 0;
 }
 
+.case-work-summary + .customization-work,
 .customization-work + .case-work-summary {
     border-top: 1px solid var(--line);
     margin-top: clamp(30px, 6vw, 76px);
