@@ -5,8 +5,9 @@ export default function Profile() {
             <div className="about-copy">
                 <div className="about-practices">
                     <section data-reveal="about-planning">
-                        <h3>기획 · 플레이 흐름을 시스템으로 설계</h3>
-                        <p>넥슨에서 메이플스토리2의 <strong>리드 스킬 시스템</strong>을 기획했습니다. 직업마다 스킬을 사용하는 상황을 고려해 효과와 밸런스를 설계하고, 보스 전투에서 스킬이 의도대로 작동하는지 점검했습니다. 테스트 내용을 반영해 <strong>기획부터 라이브 적용까지</strong> 담당했습니다.</p>
+                        <h3>넥슨 · 성장 시스템과 상품 가격 기획</h3>
+                        <p>메이플스토리2에서 여러 캐릭터를 키울 동기를 만들기 위해 <strong>리드 스킬 시스템</strong>을 제안했습니다. 직업별로 스킬 효과를 설계하고 테스트를 거쳐 밸런스를 조정한 뒤 라이브 서비스에 적용했습니다.</p>
+                        <p>주년 이벤트에서는 구매 부담을 낮추기 위해 <strong>한정 상품을 일반 상품과 같은 가격에 판매</strong>하자고 제안했습니다. 판매 결과, 기존에 더 높은 가격으로 판매했던 한정 상품보다 높은 매출을 기록했습니다.</p>
                     </section>
                     <section data-reveal="about-collaboration">
                         <h3>협업 · 팀의 작업을 하나의 서비스로 연결</h3>

@@ -46,7 +46,7 @@ export default function App() {
     useEffect(() => {
         const lastPath = previous.current
         previous.current = path
-        document.title = project ? `${project.name} | 신인환` : '신인환 | UI/UX & Front-end Portfolio'
+        document.title = project ? `${project.name} | 신인환` : '신인환 | 서비스·게임 기획 포트폴리오'
         if (project) {
             window.scrollTo(0, 0)
             document.getElementById('case-title')?.focus({ preventScroll: true })
@@ -144,10 +144,13 @@ export default function App() {
                 {project ? <CaseStudy project={project} /> : (
                     <>
                         <section className="hero" data-reveal="hero">
-                            <p className="eyebrow">신인환 / UI·UX &amp; Front-end</p>
-                            <h1>사용자 흐름을 설계하고,<br /> 실제 화면으로 구현합니다.</h1>
-                            <p className="hero-description">게임 시스템을 기획한 경험을 바탕으로, 사용자가 정보를 찾고 선택하는 과정을 화면과 인터랙션으로 구현합니다.</p>
-                            <a className="text-link" href="#works">대표 작업 보기</a>
+                            <p className="eyebrow">SERVICE &amp; GAME PLANNER</p>
+                            <h1>게임과 웹 서비스를 기획하는<br /> 신인환입니다.</h1>
+                            <p className="hero-description">넥슨에서 메이플스토리2의 성장 시스템과 이벤트, 유료 상품을 기획했습니다. 스페셜라이즈드 리뉴얼에서는 4인 팀을 이끌고 자전거 선택부터 구매와 시승 예약까지의 흐름을 설계하고 구현했습니다.</p>
+                            <div className="project-actions">
+                                <a className="text-link" href="#work/specialized">스페셜라이즈드 기획 사례</a>
+                                <a className="text-link" href="#works">전체 프로젝트</a>
+                            </div>
                         </section>
                         <Profile />
                         <WorkList />
@@ -156,7 +159,7 @@ export default function App() {
                 <footer id="contact" tabIndex={-1} className="contact" data-reveal="contact">
                     <div>
                         <h2>Contact</h2>
-                        <p><strong>UI/UX·프론트엔드 작업</strong>과 프로젝트에서 맡은 역할에 대해 궁금한 점이 있다면 이메일로 연락 주세요. GitHub에서 프로젝트 코드와 작업 기록도 보실 수 있습니다.</p>
+                        <p><strong>서비스·게임 기획 경험</strong>과 프로젝트에서 맡은 역할에 대해 궁금한 점이 있다면 이메일로 연락 주세요. GitHub에서 프로젝트 코드와 작업 기록도 보실 수 있습니다.</p>
                         <p>{email}</p>
                         <p className="contact-status" role="status">{copyMessage}</p>
                     </div>

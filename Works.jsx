@@ -5,6 +5,44 @@ import { specializedPageScreens, workScreens } from './workScreens'
 
 export const projects = [
     {
+        id: 'specialized',
+        document: { file: 'specialized.pdf', label: '기획서 보기' },
+        name: 'Specialized',
+        image: specializedPageScreens.main[0].src,
+        imageAlt: '자전거와 3D 커스터마이징 안내가 보이는 Specialized 메인 화면',
+        imageWidth: 1600,
+        imageHeight: 1000,
+        category: '자전거 쇼핑몰 리디자인',
+        url: 'https://specialized-project-ten.vercel.app/',
+        headline: '내게 맞는 자전거를 찾고 3D로 조립하기',
+        description: '자전거 선택이 낯선 고객은 AI 추천으로 모델을 찾고, 원하는 부품이 있는 고객은 대표 모델 3종에서 휠과 타이어를 3D로 비교할 수 있도록 설계한 공식몰 리뉴얼 팀 프로젝트입니다.',
+        role: '4인 팀장 · 구매 및 예약 기획 · 프론트엔드 개발 · 배포',
+        contribution: 'React와 TypeScript로 구매·예약 화면을 구현하고 Three.js로 부품 선택에 따른 카메라 동작을 조정했습니다. 팀원들의 작업을 GitHub에서 병합한 뒤 회원과 비회원 각각의 주문·예약 과정을 점검하고 Vercel에 배포했습니다.',
+        pageWork: [
+            {
+                id: 'main',
+                title: '메인 페이지',
+                description: '메인 배너의 문구를 읽거나 버튼을 고르는 도중 화면이 넘어가지 않도록, 마우스를 올리면 자동 전환과 진행 표시줄이 함께 멈추게 했습니다.',
+            },
+            {
+                id: 'products',
+                title: '상품 목록 · 상세 · 구매',
+                description: '상품 상세에서 사이즈와 색상을 고른 뒤 바로 구매하거나 장바구니에 담을 수 있습니다. 로그인하지 않은 사용자에게는 구매 시점에 회원 구매와 비회원 주문을 함께 안내하고, 비회원도 주문 번호로 내역을 확인할 수 있게 했습니다.',
+            },
+            { id: 'customization' },
+            {
+                id: 'community',
+                title: '라이더 커뮤니티 · 매장 예약',
+                description: 'AI 추천에서 시승 예약으로 넘어가면 추천 모델을 다시 고를 필요 없이 매장 선택부터 시작합니다. 매장 체험 후기를 보고 예약할 때는 해당 지점을 미리 선택해 두었습니다.',
+            },
+        ],
+        points: [
+            ['단계별 옵션 선택', '카테고리와 모델을 먼저 정한 뒤 사이즈와 컬러, 부품, 추천 장비로 이어지도록 구성했습니다. 각 단계에서는 현재 결정해야 할 옵션에 집중할 수 있습니다.'],
+            ['카메라 시점 유지', '단계에 처음 들어갈 때는 어떤 부품을 고르는지 알 수 있도록 카메라를 이동시켰습니다. 같은 단계에서 타이어처럼 여러 옵션을 비교할 때는 카메라를 고정해 시점을 다시 맞추는 수고를 줄였습니다.'],
+            ['측면 보기 전환', '측면 보기에서 자전거 전체 구성을 확인한 뒤 버튼을 다시 누르면, 전환 직전에 보던 각도와 거리로 돌아오도록 구현했습니다. 전체 모습을 확인한 뒤에도 같은 자리에서 부품 비교를 이어갈 수 있습니다.'],
+        ],
+    },
+    {
         id: 'wavve',
         document: { file: 'wavve.pdf', label: '발표 자료 보기' },
         name: 'Wavve + RetroV',
@@ -37,44 +75,6 @@ export const projects = [
             ['유형별 공지 탐색', '채용정보와 보도자료처럼 방문 목적이 다른 공지를 홈에서 바로 골라 볼 수 있도록 유형을 탭으로 나눴습니다. 탭을 바꾸면 같은 영역에서 해당 목록을 확인할 수 있습니다.'],
             ['소장품 · 국보·보물', '국보·보물 페이지에서 유물 이름을 아는 경우 검색어를 입력하고, 목록을 둘러보는 경우 조건을 골라 범위를 좁힐 수 있도록 검색창과 필터를 배치했습니다. 모바일에서는 목록을 먼저 보고 필요할 때 필터를 열 수 있게 구성했습니다.', 'https://dlsghks.github.io/National-Museum-of-Korea/sub-relic.html'],
             ['작은 화면에서 목록을 이어서 탐색', '모바일 공지 영역은 유형 선택과 목록을 위아래로 배치해 읽는 순서를 정리했습니다. 유물 카드는 두 열로 배치해 한 화면에서 여러 소장품을 둘러볼 수 있게 했습니다.'],
-        ],
-    },
-    {
-        id: 'specialized',
-        document: { file: 'specialized.pdf', label: '기획서 보기' },
-        name: 'Specialized',
-        image: specializedPageScreens.main[0].src,
-        imageAlt: '자전거와 3D 커스터마이징 안내가 보이는 Specialized 메인 화면',
-        imageWidth: 1600,
-        imageHeight: 1000,
-        category: '자전거 쇼핑몰 리디자인',
-        url: 'https://specialized-project-ten.vercel.app/',
-        headline: '내게 맞는 자전거를 찾고 3D로 조립하기',
-        description: '스페셜라이즈드 코리아 공식몰을 리디자인한 팀 프로젝트입니다. AI 챗봇으로 모델을 추천받고, 대표 모델 3종은 휠과 타이어 등 부품을 바꿔 가며 3D로 비교할 수 있습니다.',
-        role: '4인 팀장 · 프론트엔드 개발 · 통합 및 배포',
-        contribution: 'React와 TypeScript로 구매·예약 화면을 구현하고 Three.js로 부품 선택에 따른 카메라 동작을 조정했습니다. 팀원들의 작업을 GitHub에서 병합한 뒤 회원과 비회원 각각의 주문·예약 과정을 점검하고 Vercel에 배포했습니다.',
-        pageWork: [
-            {
-                id: 'main',
-                title: '메인 페이지',
-                description: '메인 배너의 문구를 읽거나 버튼을 고르는 도중 화면이 넘어가지 않도록, 마우스를 올리면 자동 전환과 진행 표시줄이 함께 멈추게 했습니다.',
-            },
-            {
-                id: 'products',
-                title: '상품 목록 · 상세 · 구매',
-                description: '상품 상세에서 사이즈와 색상을 고른 뒤 바로 구매하거나 장바구니에 담을 수 있습니다. 로그인하지 않은 사용자에게는 구매 시점에 회원 구매와 비회원 주문을 함께 안내하고, 비회원도 주문 번호로 내역을 확인할 수 있게 했습니다.',
-            },
-            { id: 'customization' },
-            {
-                id: 'community',
-                title: '라이더 커뮤니티 · 매장 예약',
-                description: 'AI 추천에서 시승 예약으로 넘어가면 추천 모델을 다시 고를 필요 없이 매장 선택부터 시작합니다. 매장 체험 후기를 보고 예약할 때는 해당 지점을 미리 선택해 두었습니다.',
-            },
-        ],
-        points: [
-            ['단계별 옵션 선택', '카테고리와 모델을 먼저 정한 뒤 사이즈와 컬러, 부품, 추천 장비로 이어지도록 구성했습니다. 각 단계에서는 현재 결정해야 할 옵션에 집중할 수 있습니다.'],
-            ['카메라 시점 유지', '단계에 처음 들어갈 때는 어떤 부품을 고르는지 알 수 있도록 카메라를 이동시켰습니다. 같은 단계에서 타이어처럼 여러 옵션을 비교할 때는 카메라를 고정해 시점을 다시 맞추는 수고를 줄였습니다.'],
-            ['측면 보기 전환', '측면 보기에서 자전거 전체 구성을 확인한 뒤 버튼을 다시 누르면, 전환 직전에 보던 각도와 거리로 돌아오도록 구현했습니다. 전체 모습을 확인한 뒤에도 같은 자리에서 부품 비교를 이어갈 수 있습니다.'],
         ],
     },
 ]
@@ -260,6 +260,21 @@ export function CaseStudy({ project }) {
                     <ProjectDocument project={project} />
                 </div>
             </header>
+            {isCustomization && (
+                <section className="booking-policy editorial-section">
+                    <p className="eyebrow">시승 예약 · 진입 경로별 설계</p>
+                    <h2>이미 고른 모델이나 매장을 다시 묻지 않도록</h2>
+                    <p>기본 예약 순서는 모델, 매장, 날짜입니다. 추천 결과나 매장 후기에서 예약을 시작한 경우에는 앞서 선택한 정보를 예약 화면으로 넘기도록 했습니다.</p>
+                    <table>
+                        <thead><tr><th scope="col">진입 경로</th><th scope="col">유지할 정보</th><th scope="col">예약 화면 동작</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">일반 예약</th><td>없음</td><td>모델 선택부터 시작</td></tr>
+                            <tr><th scope="row">AI 추천</th><td>추천 모델</td><td>모델 선택을 건너뛰고 매장부터 선택</td></tr>
+                            <tr><th scope="row">매장 체험 후기</th><td>후기에 나온 매장</td><td>매장 선택 화면에서 해당 지점을 미리 선택</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+            )}
             <ProjectVisual project={project} eager />
             <section className="editorial-section case-details">
                 <h2>사용자 흐름과 설계 결정</h2>
