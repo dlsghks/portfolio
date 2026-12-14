@@ -1,3 +1,5 @@
+import wavveHome from './images/projects/details/wavve-home.webp'
+import wavveRanking from './images/projects/details/wavve-ranking.webp'
 import specializedMain from './images/projects/details/specialized-page-main.webp'
 import specializedProducts from './images/projects/details/specialized-page-products.webp'
 import specializedCommunity from './images/projects/details/specialized-page-community.webp'
@@ -14,6 +16,8 @@ import specialized_side_view from './images/projects/details/specialized-side-vi
 
 export const workScreens = {
     wavve: [
+        [{ src: wavveHome, caption: '메인 화면 · 추천 배너와 방송사별 컬렉션 버튼', width: 1686, height: 1010 }],
+        [{ src: wavveRanking, caption: '오늘의 TOP 랭킹 · 공통 작품 카드에 순위를 표시한 예시', width: 1686, height: 542 }],
         [{ src: wavve_genre, caption: '웨이브 드라마 메인 · 장르 메뉴와 추천 콘텐츠', width: 2200, height: 1375 }],
         [{ src: wavveLive, caption: '라이브 히어로 · 방송 정보, 시청하기, 진행 바', width: 1600, height: 1000 }],
     ],
