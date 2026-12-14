@@ -111,8 +111,8 @@ export function WorkList() {
                         <div className="project-actions">
                             <a className="text-link" href={`#work/${project.id}`} aria-label={`${project.name} 프로젝트 상세`}>프로젝트 상세</a>
                             {project.url && (
-                                <a className="text-link" href={project.url} target="_blank" rel="noreferrer" aria-label={`${project.name} 실제 사이트 보기 (새 탭)`}>
-                                    실제 사이트 보기<span aria-hidden="true">↗</span>
+                                <a className="text-link" style={{ textDecoration: 'none' }} href={project.url} target="_blank" rel="noreferrer" aria-label={`${project.name} 실제 사이트 보기 (새 탭)`}>
+                                    <span style={{ textDecoration: 'underline' }}>실제 사이트 보기</span><span aria-hidden="true">↗</span>
                                 </a>
                             )}
                         </div>
