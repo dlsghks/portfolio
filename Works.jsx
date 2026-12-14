@@ -59,6 +59,7 @@ export const projects = [
                 title: '상품 목록 · 상세 · 구매',
                 description: '상품 상세에서 사이즈와 색상을 고른 뒤 바로 구매하거나 장바구니에 담을 수 있습니다. 로그인하지 않은 사용자에게는 구매 시점에 회원 구매와 비회원 주문을 함께 안내하고, 비회원도 주문 번호로 내역을 확인할 수 있게 했습니다.',
             },
+            { id: 'customization' },
             {
                 id: 'community',
                 title: '라이더 커뮤니티 · 매장 예약',
@@ -243,8 +244,9 @@ export function CaseStudy({ project }) {
             <section className="editorial-section case-details">
                 <h2>사용자 흐름과 설계 결정</h2>
                 <div className="case-work-list">
-                    {isCustomization ? <CustomizationSlides>{slides}</CustomizationSlides> : slides}
-                    {project.pageWork?.map(({ id, title, description }) => (
+                    {isCustomization ? project.pageWork.map(({ id, title, description }) => id === 'customization' ? (
+                        <CustomizationSlides key={id}>{slides}</CustomizationSlides>
+                    ) : (
                         <section className="case-work case-work-summary" key={title} data-reveal={`detail-${project.id}-${title}`}>
                             <div className="case-work-copy">
                                 <h3>{title}</h3>
@@ -252,7 +254,7 @@ export function CaseStudy({ project }) {
                             </div>
                             <WorkScreens screens={specializedPageScreens[id]} />
                         </section>
-                    ))}
+                    )) : slides}
                 </div>
             </section>
         </article>
