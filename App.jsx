@@ -13,9 +13,28 @@ function route() {
 export default function App() {
     const [path, setPath] = useState(route)
     const [copyMessage, setCopyMessage] = useState('')
+    const menuTarget = useRef(null)
     const previous = useRef(path)
     const mainContent = useRef(null)
     const project = projects.find(item => path === `work/${item.id}`)
+
+    function scrollToSection(id, animate) {
+        const target = document.getElementById(id)
+        const smooth = animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        target?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' })
+    }
+
+    function navigateMenu(event, id) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        if (route() !== id) window.history.pushState(null, '', '#' + id)
+        if (path === id) {
+            scrollToSection(id, true)
+            return
+        }
+        menuTarget.current = id
+        setPath(id)
+    }
 
     useEffect(() => {
         const navigate = () => setPath(route())
@@ -31,7 +50,8 @@ export default function App() {
             window.scrollTo(0, 0)
             document.getElementById('case-title')?.focus({ preventScroll: true })
         } else if (path) {
-            document.getElementById(path)?.scrollIntoView()
+            scrollToSection(path, menuTarget.current === path)
+            menuTarget.current = null
             if (lastPath.startsWith('work/')) document.getElementById(path)?.focus({ preventScroll: true })
         } else {
             window.scrollTo(0, 0)
@@ -101,7 +121,7 @@ export default function App() {
                 <div className="shell header-layout">
                     <a className="wordmark" href="#">신인환<span>.</span></a>
                     <nav aria-label="포트폴리오">
-                        {links.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={(project ? id === 'works' : path === id) ? 'location' : undefined}>{label}</a>)}
+                        {links.map(([id, label]) => <a key={id} onClick={event => navigateMenu(event, id)} href={`#${id}`} aria-current={(project ? id === 'works' : path === id) ? 'location' : undefined}>{label}</a>)}
                     </nav>
                 </div>
             </header>
