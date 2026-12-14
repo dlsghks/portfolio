@@ -12,6 +12,7 @@ function route() {
 
 export default function App() {
     const [path, setPath] = useState(route)
+    const [activeSection, setActiveSection] = useState('')
     const [copyMessage, setCopyMessage] = useState('')
     const menuTarget = useRef(null)
     const previous = useRef(path)
@@ -60,11 +61,25 @@ export default function App() {
 
     useEffect(() => {
         const sections = mainContent.current.querySelectorAll('[data-reveal]')
+        const targets = links.map(([id]) => document.getElementById(id)).filter(Boolean)
         let frame = 0
 
         function updateSections() {
             frame = 0
             const viewportBottom = window.scrollY + window.innerHeight
+
+            const marker = Math.max(90, window.innerHeight * 0.3)
+            const atBottom = window.scrollY > 0 && viewportBottom >= document.documentElement.scrollHeight - 2
+            let current = project ? 'works' : ''
+            for (const target of targets) {
+                const { top, height } = target.getBoundingClientRect()
+                // A short footer may never reach the usual section marker.
+                const threshold = target.id === 'contact'
+                    ? Math.max(marker, window.innerHeight - height * 0.75)
+                    : marker
+                if (top <= threshold) current = target.id
+            }
+            setActiveSection(atBottom ? 'contact' : current)
 
             for (const section of sections) {
                 // Read layout offsets so the animation cannot move its own trigger.
@@ -121,7 +136,7 @@ export default function App() {
                 <div className="shell header-layout">
                     <a className="wordmark" href="#">신인환<span>.</span></a>
                     <nav aria-label="포트폴리오">
-                        {links.map(([id, label]) => <a key={id} onClick={event => navigateMenu(event, id)} href={`#${id}`} aria-current={(project ? id === 'works' : path === id) ? 'location' : undefined}>{label}</a>)}
+                        {links.map(([id, label]) => <a key={id} onClick={event => navigateMenu(event, id)} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined}>{label}</a>)}
                     </nav>
                 </div>
             </header>
