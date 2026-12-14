@@ -3,6 +3,19 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script>
+            if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+                const previousMode = history.scrollRestoration
+                history.scrollRestoration = 'manual'
+                if (location.hash && !location.hash.startsWith('#work/')) {
+                    history.replaceState(history.state, '', location.pathname + location.search)
+                }
+                window.scrollTo(0, 0)
+                window.addEventListener('pageshow', () => {
+                    history.scrollRestoration = previousMode
+                }, { once: true })
+            }
+        </script>
         <title>신인환 | UI/UX &amp; Front-end Portfolio</title>
     </head>
     <body>
