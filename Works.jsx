@@ -6,6 +6,7 @@ import { specializedPageScreens, workScreens } from './workScreens'
 export const projects = [
     {
         id: 'wavve',
+        document: { file: 'wavve.pdf', label: '발표 자료 보기' },
         name: 'Wavve + RetroV',
         category: 'OTT 리디자인',
         headline: '콘텐츠 탐색에서 라이브 시청까지',
@@ -37,6 +38,7 @@ export const projects = [
     },
     {
         id: 'specialized',
+        document: { file: 'specialized.pdf', label: '기획서 보기' },
         name: 'Specialized',
         image: specializedPageScreens.main[0].src,
         imageAlt: '자전거와 3D 커스터마이징 안내가 보이는 Specialized 메인 화면',
@@ -94,6 +96,17 @@ function ProjectVisual({ project, eager }) {
     )
 }
 
+function ProjectDocument({ project }) {
+    if (!project.document) return null
+    const { file, label } = project.document
+    return (
+        <a className="text-link" href={import.meta.env.BASE_URL + 'docs/' + file} target="_blank" rel="noreferrer"
+            aria-label={`${project.name} ${label} (PDF, 새 탭)`}>
+            {label} (PDF)
+        </a>
+    )
+}
+
 export function WorkList() {
     return (
         <section className="editorial-section portfolio-works" id="works" tabIndex={-1}>
@@ -116,6 +129,7 @@ export function WorkList() {
                                     <span style={{ textDecoration: 'underline' }}>실제 사이트 보기</span><span aria-hidden="true">↗</span>
                                 </a>
                             )}
+                            <ProjectDocument project={project} />
                         </div>
                     </div>
                 </article>
@@ -238,7 +252,10 @@ export function CaseStudy({ project }) {
                 <p>{project.description}</p>
                 <p className="project-role">내 역할 · {project.role}</p>
                 {project.contribution && <p>{project.contribution}</p>}
-                {project.url && <a className="text-link" href={project.url} target="_blank" rel="noreferrer">실제 사이트 보기</a>}
+                <div className="project-actions">
+                    {project.url && <a className="text-link" href={project.url} target="_blank" rel="noreferrer">실제 사이트 보기</a>}
+                    <ProjectDocument project={project} />
+                </div>
             </header>
             <ProjectVisual project={project} eager />
             <section className="editorial-section case-details">
