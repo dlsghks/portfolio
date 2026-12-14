@@ -144,9 +144,9 @@ export default function App() {
                 {project ? <CaseStudy project={project} /> : (
                     <>
                         <section className="hero" data-reveal="hero">
-                            <p className="eyebrow">SERVICE &amp; GAME PLANNER</p>
-                            <h1>게임과 웹 서비스를 기획하는<br /> 신인환입니다.</h1>
-                            <p className="hero-description">넥슨에서 메이플스토리2의 성장 시스템과 이벤트, 유료 상품을 기획했습니다. 스페셜라이즈드 리뉴얼에서는 4인 팀을 이끌고 자전거 선택부터 구매와 시승 예약까지의 흐름을 설계하고 구현했습니다.</p>
+                            <p className="eyebrow">서비스·게임 기획 / UI·UX 디자인 / 프론트엔드</p>
+                            <h1>직접 디자인하고 구현하는<br /> 기획자 신인환입니다.</h1>
+                            <p className="hero-description">넥슨에서 메이플스토리2의 성장 시스템과 이벤트, 유료 상품을 기획했습니다. 6개월간 웹사이트 세 곳을 리뉴얼하며 Figma로 화면을 디자인하고 코드로 구현했습니다. 그중 두 프로젝트에서는 팀장을 맡아 팀원들의 작업을 통합하고 배포 전 주요 기능을 점검했습니다.</p>
                             <div className="project-actions">
                                 <a className="text-link" href="#work/specialized">스페셜라이즈드 기획 사례</a>
                                 <a className="text-link" href="#works">전체 프로젝트</a>
@@ -159,7 +159,7 @@ export default function App() {
                 <footer id="contact" tabIndex={-1} className="contact" data-reveal="contact">
                     <div>
                         <h2>Contact</h2>
-                        <p><strong>서비스·게임 기획 경험</strong>과 프로젝트에서 맡은 역할에 대해 궁금한 점이 있다면 이메일로 연락 주세요. GitHub에서 프로젝트 코드와 작업 기록도 보실 수 있습니다.</p>
+                        <p><strong>기획과 UI/UX 디자인, 개발 경험</strong>과 프로젝트에서 맡은 역할에 대해 궁금한 점이 있다면 이메일로 연락 주세요. GitHub에서 프로젝트 코드와 작업 기록도 보실 수 있습니다.</p>
                         <p>{email}</p>
                         <p className="contact-status" role="status">{copyMessage}</p>
                     </div>
